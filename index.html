@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit Register — Assessment Year 2023–2024</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f1ece0;        /* warm page */
+    --paper-2:#e8e1d0;      /* sunk panels */
+    --card:#faf6ec;         /* raised surfaces */
+    --ink:#1b241d;          /* deep green-black */
+    --ink-2:#4a544c;
+    --ink-3:#838a7e;
+    --green:#0a6e44;        /* bottle green */
+    --green-d:#075032;
+    --red:#c33a2b;          /* vermillion accent */
+    --line:#d7cdb8;
+    --line-2:#e3dac7;
+    --hl:rgba(10,110,68,.26);
+    --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{
+    background:var(--paper);
+    background-image:var(--grain);
+    color:var(--ink);
+    font:15px/1.5 "Fraunces",Georgia,"Times New Roman",serif;
+    display:flex; flex-direction:column; height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* flag-inspired accent rule */
+  .topbar{height:4px;flex:none;
+    background:linear-gradient(90deg,var(--green) 0 78%,var(--red) 78% 100%);}
+
+  .page{flex:1;display:flex;flex-direction:column;min-height:0;
+    width:100%;max-width:1240px;margin:0 auto;}
+
+  header{padding:30px 34px 20px;flex:none;
+    animation:rise .6s cubic-bezier(.2,.7,.3,1) both}
+  .kicker{font:600 11px/1 "JetBrains Mono",monospace;letter-spacing:.32em;
+    text-transform:uppercase;color:var(--green-d);
+    display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  .kicker::after{content:"";height:1px;flex:1;max-width:120px;background:var(--line)}
+  .titlewrap{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:6px}
+  h1{margin:0;font-weight:600;font-size:clamp(32px,5vw,52px);line-height:.95;
+    letter-spacing:-.02em;font-optical-sizing:auto}
+  h1 em{font-style:italic;color:var(--green)}
+  .count{font:500 13px/1 "JetBrains Mono",monospace;color:var(--ink-3);
+    padding-bottom:8px;white-space:nowrap}
+  .count b{color:var(--ink)}
+  .lede{color:var(--ink-2);font-size:15.5px;max-width:560px;margin:2px 0 22px;font-style:italic}
+
+  .searchwrap{position:relative;max-width:780px;
+    animation:rise .6s cubic-bezier(.2,.7,.3,1) .08s both}
+  .searchwrap .ico{position:absolute;left:18px;top:50%;transform:translateY(-50%);
+    color:var(--green);pointer-events:none}
+  #q{
+    width:100%; padding:16px 50px 16px 50px;
+    font:500 16px/1 "JetBrains Mono",monospace; letter-spacing:-.01em;
+    color:var(--ink); background:var(--card);
+    border:1.5px solid var(--line); border-radius:2px; outline:none;
+    box-shadow:0 1px 0 #fff inset, 0 2px 0 rgba(27,36,29,.04);
+    transition:border-color .18s, box-shadow .18s;
+  }
+  #q::placeholder{color:var(--ink-3);font-weight:400}
+  #q:focus{border-color:var(--green);
+    box-shadow:0 0 0 4px rgba(10,110,68,.13), 0 1px 0 #fff inset}
+  .clear{position:absolute;right:12px;top:50%;transform:translateY(-50%);
+    background:none;border:none;color:var(--ink-3);cursor:pointer;font-size:20px;
+    line-height:1;padding:6px 9px;border-radius:2px;display:none;transition:.15s}
+  .clear:hover{background:var(--paper-2);color:var(--red)}
+
+  .meta{margin-top:14px;font:500 12.5px/1 "JetBrains Mono",monospace;
+    color:var(--ink-3);min-height:15px;display:flex;align-items:center;gap:8px}
+  .meta b{color:var(--green-d)}
+  .meta .dot{color:var(--line)}
+  .coltoggle{display:none}   /* desktop: hidden — mobile-only control */
+  .tip{color:var(--ink-3);font-size:13px;margin-top:8px;font-style:italic}
+  .tip code{font:500 12px "JetBrains Mono",monospace;font-style:normal;
+    background:var(--paper-2);padding:1px 6px;border-radius:2px;color:var(--ink-2)}
+
+  /* ---- table ---- */
+  .tablewrap{flex:1;overflow:auto;border-top:1.5px solid var(--ink);
+    margin:6px 34px 0;border-radius:0}
+  table{border-collapse:collapse;width:100%;
+    font:13px/1.3 "Poppins",-apple-system,Segoe UI,sans-serif}
+  thead th{
+    position:sticky;top:0;z-index:2;text-align:left;white-space:nowrap;
+    background:var(--paper);color:var(--ink-3);
+    font:600 10.5px/1 "Poppins",sans-serif;letter-spacing:.14em;
+    text-transform:uppercase; padding:13px 16px;
+    border-bottom:1px solid var(--line);
+  }
+  thead th::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--line)}
+  tbody td{height:44px;padding:0 16px;border-bottom:1px solid var(--line-2);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:440px;
+    color:var(--ink);font-variant-numeric:tabular-nums}
+  tbody tr.alt{background:rgba(27,36,29,.032)}   /* ledger zebra — stable by record */
+  tbody tr:hover{background:rgba(10,110,68,.09)}
+  tbody tr.spacer,tbody tr.spacer:hover{background:none}
+  tbody tr.spacer td{padding:0;border:0;height:auto}
+  td.id{color:var(--ink-3)}
+  td.tin{font-weight:600;color:var(--green-d);letter-spacing:.04em}
+  mark{background:var(--green);color:#f4efe2;font-weight:600;
+    padding:1px 2px;border-radius:3px;
+    box-shadow:0 1px 2px rgba(7,80,50,.3)}   /* solid green fill, light text — visible in any column */
+  .empty{text-align:center;color:var(--ink-3);padding:80px 20px;font-size:15px;
+    font-family:"Fraunces",serif;font-style:italic}
+  .empty b{color:var(--ink);font-style:normal}
+
+  ::-webkit-scrollbar{width:12px;height:12px}
+  ::-webkit-scrollbar-thumb{background:#cdbfa3;border-radius:0;
+    border:3px solid var(--paper)}
+  ::-webkit-scrollbar-thumb:hover{background:#bdac8a}
+  ::-webkit-scrollbar-track{background:transparent}
+
+  /* ---- scroll companions: position readout + back to top ---- */
+  .scrollnav{position:fixed;right:22px;bottom:22px;z-index:40;
+    display:flex;align-items:center;gap:10px;
+    opacity:0;transform:translateY(8px);pointer-events:none;
+    transition:opacity .22s ease, transform .22s ease}
+  .scrollnav.show{opacity:1;transform:none;pointer-events:auto}
+  .pos{font:600 12px/1 "JetBrains Mono",monospace;color:var(--ink-2);
+    background:var(--card);border:1px solid var(--line);border-radius:2px;
+    padding:9px 13px;box-shadow:0 2px 10px rgba(27,36,29,.12);
+    font-variant-numeric:tabular-nums;letter-spacing:.02em}
+  .pos b{color:var(--green-d)}
+  .totop{width:42px;height:42px;flex:none;cursor:pointer;
+    background:var(--green);color:#f1ece0;border:none;border-radius:2px;
+    font-size:18px;line-height:1;box-shadow:0 3px 12px rgba(7,80,50,.32);
+    transition:background .15s, transform .15s}
+  .totop:hover{background:var(--green-d);transform:translateY(-2px)}
+  .totop:active{transform:translateY(0)}
+
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  @media(max-width:640px){
+    header{padding:22px 18px 14px}
+    .tablewrap{margin:6px 0 0;overflow-x:hidden}   /* never scroll sideways */
+    table{table-layout:fixed}                       /* columns share the viewport width */
+    tbody td,thead th{padding-left:11px;padding-right:11px;font-size:12.5px}
+    td.tin{letter-spacing:0}
+
+    /* mobile: show Zone / Circle / TIN by default; ID + Year on demand */
+    .coltoggle{display:inline-flex;align-items:center;gap:8px;margin-top:14px;
+      font:600 12px/1 "JetBrains Mono",monospace;letter-spacing:.02em;
+      color:var(--green-d);background:var(--card);
+      border:1.5px solid var(--line);border-radius:2px;
+      padding:10px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent;
+      transition:border-color .15s,background .15s,color .15s}
+    .coltoggle:active{background:var(--paper-2)}
+    .coltoggle .ic{font-size:15px;line-height:1;transition:transform .2s}
+    body.show-all-cols .coltoggle{background:var(--green);border-color:var(--green);color:#f4efe2}
+    body.show-all-cols .coltoggle .ic{transform:rotate(45deg)}
+
+    /* hide ID (col 1) + Assessment Year (col 2) — but never the
+       virtual-scroll spacer cells or the "no results" row */
+    body:not(.show-all-cols) thead th:nth-child(1),
+    body:not(.show-all-cols) thead th:nth-child(2),
+    body:not(.show-all-cols) tbody tr:not(.spacer):not(.noresult) td:nth-child(1),
+    body:not(.show-all-cols) tbody tr:not(.spacer):not(.noresult) td:nth-child(2){display:none}
+
+    /* default view — distribute width across Zone / Circle / TIN (sums to 100%) */
+    body:not(.show-all-cols) thead th:nth-child(3){width:28%}
+    body:not(.show-all-cols) thead th:nth-child(4){width:38%}
+    body:not(.show-all-cols) thead th:nth-child(5){width:34%}
+    /* expanded view — all five columns, still fits without overflow */
+    body.show-all-cols thead th:nth-child(1){width:11%}
+    body.show-all-cols thead th:nth-child(2){width:19%}
+    body.show-all-cols thead th:nth-child(3){width:21%}
+    body.show-all-cols thead th:nth-child(4){width:28%}
+    body.show-all-cols thead th:nth-child(5){width:21%}
+  }
+</style>
+</head>
+<body>
+<div class="topbar"></div>
+<div class="page">
+  <header>
+    <div class="titlewrap">
+      <h1>Audit <em>Register</em></h1>
+      <span class="count" id="loadstat">loading…</span>
+    </div>
+    <p class="lede">A searchable index of taxpayer audit selections across every zone and circle.</p>
+
+    <div class="searchwrap">
+      <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="q" type="text" placeholder="Search zone, circle, TIN, year…" autocomplete="off" spellcheck="false" disabled>
+      <button class="clear" id="clear" title="Clear">&times;</button>
+    </div>
+    <div class="meta" id="meta"></div>
+    <button class="coltoggle" id="coltoggle" type="button" aria-pressed="false">
+      <span class="ic">+</span><span class="lbl">Show ID &amp; Year</span>
+    </button>
+  </header>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr id="head"></tr></thead>
+      <tbody id="body"></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="scrollnav" id="scrollnav">
+  <span class="pos" id="pos"></span>
+  <button class="totop" id="totop" title="Back to top">&uarr;</button>
+</div>
+
+<script src="data.js"></script>
+<script>
+let COLS=[], ROWS=[], BLOB=[];
+let matches=[], tokens=[];
+
+const $q=document.getElementById('q'), $body=document.getElementById('body'),
+      $meta=document.getElementById('meta'),
+      $clear=document.getElementById('clear'), $loadstat=document.getElementById('loadstat');
+
+function init(){
+  COLS = window.COLUMNS; ROWS = window.DATA;
+  BLOB = new Array(ROWS.length);
+  for(let i=0;i<ROWS.length;i++) BLOB[i] = ROWS[i].join('  ').toLowerCase();
+  document.getElementById('head').innerHTML = COLS.map(c=>`<th>${c}</th>`).join('');
+  $loadstat.textContent = 'for assessment year 2023–2024';
+  $q.disabled=false; $q.focus();
+  run('');
+}
+
+function esc(s){return (s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+
+let hlRe = null; // highlight regex, compiled once per search
+function buildRegex(){
+  hlRe = tokens.length
+    ? new RegExp('('+tokens.map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','gi')
+    : null;
+}
+function highlight(text){
+  const out = esc(text);
+  if(!hlRe || !text) return out;
+  return out.replace(hlRe,'<mark>$1</mark>');
+}
+
+function search(query){
+  tokens = query.toLowerCase().split(/\s+/).filter(Boolean);
+  if(!tokens.length) return ROWS.map((_,i)=>i);
+  const res=[], n=BLOB.length, tk=tokens, tl=tk.length;
+  for(let i=0;i<n;i++){
+    const b=BLOB[i]; let ok=true;
+    for(let j=0;j<tl;j++){ if(b.indexOf(tk[j])===-1){ok=false;break;} }
+    if(ok) res.push(i);
+  }
+  return res;
+}
+
+function cellClass(c){
+  const name=COLS[c];
+  if(c===0) return 'id';
+  if(name==='TIN') return 'tin';
+  return '';
+}
+
+// ---- virtual scroll: only render rows visible in the viewport ----
+const ROW_H = 44;                         // must match tbody td height in CSS
+const $wrap = document.querySelector('.tablewrap');
+
+function rowHtml(idx, pos){
+  const row=ROWS[idx];
+  let h = pos&1 ? '<tr class="alt">' : '<tr>';   // zebra keyed to list position
+  for(let c=0;c<COLS.length;c++) h+=`<td class="${cellClass(c)}">${highlight(row[c])}</td>`;
+  return h+'</tr>';
+}
+
+function renderWindow(){
+  const total=matches.length;
+  if(!total) return;
+  const buf=8;
+  let start=Math.floor($wrap.scrollTop/ROW_H)-buf;
+  if(start<0) start=0;
+  const count=Math.ceil($wrap.clientHeight/ROW_H)+buf*2;
+  const end=Math.min(start+count, total);
+  const padTop=start*ROW_H, padBottom=(total-end)*ROW_H;
+  const span=COLS.length;
+  let html='';
+  if(padTop) html+=`<tr class="spacer"><td colspan="${span}" style="height:${padTop}px"></td></tr>`;
+  for(let k=start;k<end;k++) html+=rowHtml(matches[k], k);
+  if(padBottom) html+=`<tr class="spacer"><td colspan="${span}" style="height:${padBottom}px"></td></tr>`;
+  $body.innerHTML=html;
+}
+
+const $scrollnav=document.getElementById('scrollnav'), $pos=document.getElementById('pos');
+function updateScrollNav(){
+  const top=$wrap.scrollTop;
+  const show = top>280 && matches.length>0;
+  $scrollnav.classList.toggle('show', show);
+  if(show){
+    const first=Math.min(matches.length, Math.floor(top/ROW_H)+1);
+    $pos.innerHTML=`<b>${first.toLocaleString()}</b> / ${matches.length.toLocaleString()}`;
+  }
+}
+
+function run(query){
+  const t0=performance.now();
+  matches=search(query);
+  buildRegex();
+  const ms=Math.round(performance.now()-t0);
+  $wrap.scrollTop=0;
+  if(!matches.length){
+    $body.innerHTML=`<tr class="noresult"><td colspan="${COLS.length}"><div class="empty">No records match <b>“${esc(query)}”</b>.</div></td></tr>`;
+  }else{
+    renderWindow();
+  }
+  $meta.innerHTML = query
+    ? `<b>${matches.length.toLocaleString()}</b> matches<span class="dot">·</span>${ms} ms`
+    : `<b>${matches.length.toLocaleString()}</b> records<span class="dot">·</span>scroll to browse all`;
+  $clear.style.display = query? 'block':'none';
+  updateScrollNav();
+}
+
+let ticking=false;
+$wrap.addEventListener('scroll',()=>{
+  if(ticking) return;
+  ticking=true;
+  requestAnimationFrame(()=>{ renderWindow(); updateScrollNav(); ticking=false; });
+});
+document.getElementById('totop').addEventListener('click',
+  ()=>$wrap.scrollTo({top:0,behavior:'smooth'}));
+window.addEventListener('resize',()=>{ if(matches.length) renderWindow(); });
+
+let timer=null;
+$q.addEventListener('input', e=>{
+  clearTimeout(timer);
+  const v=e.target.value;
+  timer=setTimeout(()=>run(v.trim()), 100);
+});
+$clear.addEventListener('click',()=>{ $q.value=''; $q.focus(); run(''); });
+
+// mobile: reveal / hide the ID + Assessment Year columns
+const $colt=document.getElementById('coltoggle');
+$colt.addEventListener('click',()=>{
+  const on=document.body.classList.toggle('show-all-cols');
+  $colt.setAttribute('aria-pressed', on);
+  $colt.querySelector('.lbl').textContent = on ? 'Hide ID & Year' : 'Show ID & Year';
+});
+
+init();
+</script>
+</body>
+</html>
